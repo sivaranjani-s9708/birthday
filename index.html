@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Bestie 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+      overflow-x:hidden;
+      color:white;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .hero h1{
+      font-size:3rem;
+      animation:glow 2s infinite alternate;
+    }
+
+    .hero p{
+      margin-top:15px;
+      font-size:1.2rem;
+      max-width:700px;
+    }
+
+    @keyframes glow{
+      from{ text-shadow:0 0 10px #fff; }
+      to{ text-shadow:0 0 25px #ff4f81; }
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:14px 28px;
+      border:none;
+      border-radius:30px;
+      background:white;
+      color:#ff4f81;
+      font-size:1rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+    }
+
+    .gallery{
+      padding:60px 20px;
+      text-align:center;
+    }
+
+    .gallery h2{
+      font-size:2.5rem;
+      margin-bottom:30px;
+    }
+
+    .photos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .photos img{
+      width:100%;
+      height:350px;
+      object-fit:cover;
+      border-radius:25px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+      transition:0.4s;
+    }
+
+    .photos img:hover{
+      transform:scale(1.05);
+    }
+
+    .message{
+      padding:80px 20px;
+      text-align:center;
+    }
+
+    .message-box{
+      max-width:800px;
+      margin:auto;
+      background:rgba(255,255,255,0.15);
+      padding:40px;
+      border-radius:25px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .message-box h2{
+      margin-bottom:20px;
+      font-size:2.2rem;
+    }
+
+    .message-box p{
+      font-size:1.1rem;
+      line-height:1.8;
+    }
+
+    .footer{
+      text-align:center;
+      padding:30px;
+      font-size:1rem;
+    }
+
+    .heart{
+      position:fixed;
+      top:-10px;
+      color:white;
+      animation:fall linear forwards;
+      z-index:999;
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(100vh);
+        opacity:0;
+      }
+    }
+
+    audio{
+      display:none;
+    }
+.cake{
+  position:relative;
+  width:260px;
+  height:220px;
+  margin:30px auto;
+}
+
+.cake-body{
+  position:absolute;
+  bottom:0;
+  width:260px;
+  height:140px;
+  background:#ffb6c1;
+  border-radius:20px;
+}
+
+.candle{
+  position:absolute;
+  bottom:140px;
+  width:12px;
+  height:50px;
+  background:white;
+}
+
+.flame{
+  width:14px;
+  height:20px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-18px;
+  left:-1px;
+  animation:flicker .5s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(1);}
+  to{transform:scale(1.2);}
+}
+
+#candleText{
+  font-size: 4rem;
+  font-weight: 700;
+  color: white;
+  margin-top: 20px;
+  text-shadow: 0 0 15px #ff4f81;
+}
+
+  </style>
+</head>
+<body>
+<div class="cake">
+  <div class="cake-body"></div>
+
+  <div class="candle" style="left:50px"><div class="flame"></div></div>
+  <div class="candle" style="left:90px"><div class="flame"></div></div>
+  <div class="candle" style="left:130px"><div class="flame"></div></div>
+  <div class="candle" style="left:170px"><div class="flame"></div></div>
+  <div class="candle" style="left:210px"><div class="flame"></div></div>
+</div>
+<p id="candleText">🕯️ Get ready to blow the candles!</p>
+
+
+
+  <section class="hero" id="homePage">
+    <h1>🎉 Happy Birthday Bestie 🎂</h1>
+    <p>
+      To the most beautiful soul, thank you for all the memories, laughter, and happiness. 💖
+      This small website is specially made for you.
+    </p>
+
+    <button class="btn" onclick="openSurprise()">Open Surprise 💝</button>
+  </section>
+
+  <section id="giftPage" style="display:none; min-height:100vh; text-align:center; padding:60px 20px;">
+  <h1 style="font-size:3rem; margin-bottom:40px;">🎁 Choose Your Gift 🎁</h1>
+
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px;">
+<div onclick="openGift1()" style="background:white; color:#ff4f81; padding:25px; border-radius:25px; width:220px; cursor:pointer;">
+  🧸🎁<br><br>
+  <h2>Gift 1</h2>
+</div>
+
+<div onclick="openGift2()" style="background:white; color:#ff4f81; padding:25px; border-radius:25px; width:220px; cursor:pointer;">
+  📝🎁<br><br>
+  <h2>Gift 2</h2>
+</div>
+
+<div onclick="openGift3()" style="background:white; color:#ff4f81; padding:25px; border-radius:25px; width:220px; cursor:pointer;">
+  🍫🎁<br><br>
+  <h2>Gift 3</h2>
+</div>
+  </div>
+
+  <br><br>
+
+  <button class="btn" onclick="openMemories()">Our Memories 📸</button>
+  <button class="btn" onclick="goHome()">⬅ Back To Home</button>
+  <button class="btn" onclick="openMessage()">Special Message 💌</button>
+</section>
+<section id="gift1Page" style="display:none; min-height:100vh; text-align:center; padding:80px;">
+  <h1>🍜 Maggie Surprise 🍜</h1>
+  <h2>Your favorite Maggie is waiting for you!</h2>
+  <img src = "photo3.jpeg" width = "300">
+  <button class="btn" onclick="goBackToGifts()">⬅ Back</button>
+</section>
+
+<section id="gift2Page" style="display:none; min-height:100vh; text-align:center; padding:80px;">
+  <h1>📝 Planner Note 📝</h1>
+  <h2>Plan your dreams and achieve everything you want!</h2>
+  <button class="btn" onclick="goBackToGifts()">⬅ Back</button>
+</section>
+
+<section id="gift3Page" style="display:none; min-height:100vh; text-align:center; padding:80px;">
+  <h1>🍫 Chocolate Gift 🍫</h1>
+  <h2>A sweet surprise for a sweet bestie!</h2>
+  <button class="btn" onclick="goBackToGifts()">⬅ Back</button>
+</section>
+
+  <section class="gallery" id="memories" style="display:none;">
+<button class="btn" onclick="goBackToGifts()">⬅ Back</button>
+    <h2>Our Beautiful Memories 📸</h2>
+
+    <div class="photos">
+      <img src="photo1.jpeg" alt="memory1">
+      <img src="photo2.jpeg" alt="memory2">
+      <img src="photo3.jpeg" alt="memory3">
+      <img src="photo4.jpeg" alt="memory4">
+      <img src="photo5.jpeg" alt="memory5">
+      <img src="photo6.jpeg" alt="memory6">
+      <img src="photo7.jpeg" alt="memory7">
+      <img src="photo8.jpeg" alt="memory8">
+      <img src="photo9.jpeg" alt="memory9">
+    </div>
+  </section>
+
+  <section class="message" id="specialMessage" style="display:none;">
+<button class="btn" onclick="goBackToGifts()">⬅ Back</button>
+    <div class="message-box">
+      <h2>💌 A Special Message</h2>
+
+      <p>
+        Happy Birthday to the person who always makes life brighter and happier. ✨<br><br>
+
+        I am really lucky to have you in my life. Thank you for being my support system,
+        my best friend, and my favorite person to create memories with. 🌸<br><br>
+
+        May your day be filled with happiness, success, love, and endless smiles.
+        Keep shining and stay the amazing person you are. 💕<br><br>
+
+        Once again... Happy Birthday Bestie 🎂💖
+      </p>
+    </div>
+  </section>
+
+  <div class="footer">
+    Made with ❤️ specially for you
+  </div>
+
+  <audio id="song" loop>
+    <source src="birthday-song.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    function openSurprise(){
+      document.getElementById('homePage').style.display='none';
+      document.getElementById('giftPage').style.display='block';
+      document.getElementById('song').play();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+
+
+    function goBackToGifts(){
+      document.getElementById('wishPage').style.display='none';
+      document.getElementById('memories').style.display='none';
+      document.getElementById('specialMessage').style.display='none';
+      document.getElementById('giftPage').style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function goHome(){
+      document.getElementById('giftPage').style.display='none';
+      document.getElementById('memories').style.display='none';
+      document.getElementById('specialMessage').style.display='none';
+      document.getElementById('wishPage').style.display='none';
+      document.getElementById('homePage').style.display='flex';
+      window.scrollTo({top:0,behavior:'smooth'});
+      localStorage.setItem('birthdayWish',wish);
+        alert('💖 Your wish is saved successfully!');
+      }
+
+    function createHeart(){
+      const heart=document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML='💖';
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.fontSize=Math.random()*20+15+'px';
+      heart.style.animationDuration=Math.random()*3+2+'s';
+      document.body.appendChild(heart);
+
+      setTimeout(()=>{
+        heart.remove();
+      },5000);
+    }
+
+    setInterval(createHeart,300);
+
+    function openMemories(){
+      document.getElementById('giftPage').style.display='none';
+      document.getElementById('memories').style.display='block';
+      document.getElementById('specialMessage').style.display='none';
+      window.scrollTo({top:document.getElementById('memories').offsetTop,behavior:'smooth'});
+    }
+
+    function openMessage(){
+      document.getElementById('giftPage').style.display='none';
+      document.getElementById('specialMessage').style.display='block';
+      document.getElementById('memories').style.display='none';
+      window.scrollTo({top:document.getElementById('specialMessage').offsetTop,behavior:'smooth'});
+    }
+
+let seconds = 5;
+
+const timer = setInterval(() => {
+document.getElementById('candleText').innerHTML =
+  "🎂 " + seconds;
+
+  seconds--;
+
+  if (seconds < 0) {
+    clearInterval(timer);
+
+    document.querySelectorAll('.flame').forEach(flame => {
+      flame.style.display = 'none';
+    });
+
+    document.getElementById('candleText').innerHTML =
+      "🎉 Happy Birthday Bestie! 🎂💖";
+  }
+}, 1000);
+
+function openGift1(){
+  document.getElementById('giftPage').style.display='none';
+  document.getElementById('gift1Page').style.display='block';
+}
+
+function openGift2(){
+  document.getElementById('giftPage').style.display='none';
+  document.getElementById('gift2Page').style.display='block';
+}
+
+function openGift3(){
+  document.getElementById('giftPage').style.display='none';
+  document.getElementById('gift3Page').style.display='block';
+}
+
+function goBackToGifts(){
+
+  document.getElementById('gift1Page').style.display='none';
+  document.getElementById('gift2Page').style.display='none';
+  document.getElementById('gift3Page').style.display='none';
+
+  document.getElementById('giftPage').style.display='block';
+
+  window.scrollTo(0,0);
+}
+  </script>
+
+</body>
+</html>
